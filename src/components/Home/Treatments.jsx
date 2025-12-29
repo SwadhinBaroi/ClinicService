@@ -30,7 +30,7 @@ export default function Treatments() {
     retry: false,
   });
 
-  // console.log(servicesData);
+  console.log('This is the Service data', servicesData);
 
   const FALLBACK_SERVICES = [
     {
@@ -64,6 +64,8 @@ export default function Treatments() {
     : Array.isArray(servicesData?.results)
     ? servicesData.results.filter((s) => s.special) // only special services
     : FALLBACK_SERVICES;
+
+  // console.log('Services Items:', items);
 
   const getImageUrl = (item) => {
     if (shouldUseFallback) return item.photo;
@@ -109,7 +111,7 @@ export default function Treatments() {
         >
           {items.map((item, index) => (
             <div
-              key={item.title}
+              key={index}
               id={`slide-${index}`}
               className="carousel-item w-full sm:w-1/2 md:w-1/3 lg:w-1/4 flex justify-center"
             >
